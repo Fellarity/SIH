@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+
+{% block title %}Manage Internships{% endblock %}
+
+{% block content %}
+<div class="container manage-container">
+    <div class="form-section">
+        <h2 style="text-align: center; color: #333;">Add a Single Internship 📋</h2>
+        <form method="post">
+            <label for="title">Internship Title</label>
+            <input type="text" id="title" name="title" placeholder="e.g., Data Science Intern" required>
+
+            <label for="sector">Sector</label>
+            <input type="text" id="sector" name="sector" placeholder="e.g., Data Science" required>
+
+            <label for="location">Location</label>
+            <input type="text" id="location" name="location" placeholder="e.g., Pune" required>
+
+            <label for="skills">Skills Required</label>
+            <input type="text" id="skills" name="skills" placeholder="e.g., Python,SQL,Excel" required>
+            <small>Please enter skills separated by a comma.</small>
+
+            <button type="submit">Add Single Internship</button>
+        </form>
+    </div>
+
+    <hr class="divider">
+
+    <div class="form-section">
+        <h2 style="text-align: center; color: #333;">Upload a CSV File <i class="fa-solid fa-file-csv"></i></h2>
+        <p style="text-align: center; color: #666;">Upload multiple internships at once.</p>
+        <form method="post" enctype="multipart/form-data">
+            <label for="csv-file">Choose a CSV File</label>
+            <input type="file" id="csv-file" name="internship_csv" accept=".csv" required>
+            <small>Headers must be: title, sector, location, skills</small>
+            <button type="submit">Upload File</button>
+        </form>
+    </div>
+</div>
+<style>
+    .manage-container { max-width: 600px; }
+    .form-section { margin-bottom: 2em; }
+    .divider { border: none; border-top: 1px solid #eee; margin: 2.5em 0; }
+    label { display: block; margin-top: 1em; margin-bottom: 0.5em; font-weight: 600; color: #555; }
+    input { width: 100%; padding: 0.8em; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    input[type="file"] { padding: 0.5em; }
+    button { width: 100%; padding: 1em; background-color: #28a745; color: white; border: none; border-radius: 4px; font-size: 1em; cursor: pointer; margin-top: 1.5em; font-weight: bold; }
+    button:hover { background-color: #218838; }
+    small { color: #777; font-size: 0.9em; }
+</style>
+{% endblock %}

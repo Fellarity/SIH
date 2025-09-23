@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block title %}Your Recommendations{% endblock %}
+
+{% block content %}
+<div class="results-container">
+    <h1 style="text-align: center; color: #333;">Here Are Your Top Matches ✨</h1>
+
+    {% if recommendations %}
+        {% for item in recommendations %}
+        <div class="card">
+            <h2>{{ item.internship.title }}</h2>
+            <p><i class="fa-solid fa-briefcase"></i> <strong>Sector:</strong> {{ item.internship.sector }}</p>
+            <p><i class="fa-solid fa-location-dot"></i> <strong>Location:</strong> {{ item.internship.location }}</p>
+            <p><i class="fa-solid fa-star"></i> <strong>Skills Required:</strong></p>
+            <ul class="skills-list">
+                {% for skill in item.internship.skills.split(',') %}
+                    <li class="skill">{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="no-results">Sorry, we couldn't find any matching internships. Try broadening your criteria in your profile.</p>
+    {% endif %}
+
+    <a href="{{ url_for('home') }}" class="back-link">← Go Back to Profile</a>
+</div>
+<style>
+    .results-container { width: 90%; max-width: 800px; margin: auto; }
+    .card { background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); padding: 1.5em; margin-bottom: 1.5em; }
+    .card h2 { margin-top: 0; color: #007bff; }
+    .card p { margin: 0.5em 0; color: #555; }
+    .card p i { margin-right: 8px; color: #007bff; }
+    .skills-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5em; margin-top: 0.5em; }
+    .skill { background-color: #e9ecef; color: #495057; padding: 0.3em 0.8em; border-radius: 15px; font-size: 0.9em; }
+    .no-results { text-align: center; font-size: 1.2em; color: #777; }
+    .back-link { display: block; text-align: center; margin-top: 2em; color: #007bff; text-decoration: none; font-weight: bold; }
+</style>
+{% endblock %}

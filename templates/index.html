@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+
+{% block title %}Your Profile{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 style="text-align: center; color: #333;">Welcome, {{ user.username }}! 🚀</h1>
+    <p style="text-align: center; color: #666;">Update your profile to get personalized internship recommendations.</p>
+    <form id="recommendation-form" action="{{ url_for('recommend') }}" method="post">
+        <label for="skills"><i class="fa-solid fa-star"></i> Your Skills</label>
+        <input type="text" id="skills" name="skills" placeholder="Type a skill and press Enter" value="{{ user.skills or '' }}">
+        
+        <label for="sector"><i class="fa-solid fa-briefcase"></i> Interested Sector</label>
+        <select id="sector" name="sector">
+            <option value="IT" {% if user.sector == 'IT' %}selected{% endif %}>IT</option>
+            <option value="Data Science" {% if user.sector == 'Data Science' %}selected{% endif %}>Data Science</option>
+            <option value="Marketing" {% if user.sector == 'Marketing' %}selected{% endif %}>Marketing</option>
+            <option value="Social Work" {% if user.sector == 'Social Work' %}selected{% endif %}>Social Work</option>
+        </select>
+
+        <label for="location"><i class="fa-solid fa-location-dot"></i> Preferred Location</label>
+        <select id="location" name="location">
+            <option value="Delhi" {% if user.location == 'Delhi' %}selected{% endif %}>Delhi</option>
+            <option value="Mumbai" {% if user.location == 'Mumbai' %}selected{% endif %}>Mumbai</option>
+            <option value="Bangalore" {% if user.location == 'Bangalore' %}selected{% endif %}>Bangalore</option>
+            <option value="Pune" {% if user.location == 'Pune' %}selected{% endif %}>Pune</option>
+            <option value="Hyderabad" {% if user.location == 'Hyderabad' %}selected{% endif %}>Hyderabad</option>
+            <option value="Bhopal" {% if user.location == 'Bhopal' %}selected{% endif %}>Bhopal</option>
+        </select>
+
+        <button type="submit" id="submit-button">
+            <span class="button-text">Update & Get Recommendations</span>
+        </button>
+        <div class="loader" id="loader"></div>
+    </form>
+</div>
+
+<script>
+    var input = document.querySelector('input[name=skills]');
+    new Tagify(input);
+    const form = document.getElementById('recommendation-form');
+    const submitButton = document.getElementById('submit-button');
+    const loader = document.getElementById('loader');
+
+    form.addEventListener('submit', function() {
+        submitButton.style.display = 'none';
+        loader.style.display = 'block';
+    });
+</script>
+
+<style>
+    label { display: block; margin-top: 1em; margin-bottom: 0.5em; font-weight: 600; color: #555; }
+    label i { margin-right: 8px; color: #007bff; }
+    input, select { width: 100%; padding: 0.8em; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    button { width: 100%; padding: 1em; background-color: #007bff; color: white; border: none; border-radius: 4px; font-size: 1em; cursor: pointer; margin-top: 1.5em; font-weight: bold; }
+    button:hover { background-color: #0056b3; }
+    .tagify {
+        --tag-bg: #007bff;
+        --tag-text-color: #fff;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+    }
+</style>
+{% endblock %}
